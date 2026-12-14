@@ -12,6 +12,10 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      BETTER_AUTH_SECRET: ci-only-secret-not-used-for-deployment-12345678901234567890
+      BETTER_AUTH_URL: http://localhost:3000
+      ADMIN_BOOTSTRAP_TOKEN: ci-only-token-not-used-for-deployment
     steps:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
