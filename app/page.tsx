@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { officialProfile, projectRecords } from "@/lib/data";
+import { officialProfile } from "@/lib/data";
 import { pool } from "@/lib/db";
 
 const pillars = [
@@ -14,7 +14,8 @@ const pillars = [
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const settingRows = await pool.query("SELECT key, value FROM cms_settings WHERE key = ANY($1::text[])", [["heroTitle", "heroLead"]]);
+  const [settingRows, projectCountResult] = await Promise.all([pool.query("SELECT key, value FROM cms_settings WHERE key = ANY($1::text[])", [["heroTitle", "heroLead"]]), pool.query("SELECT count(*)::int AS total FROM cms_projects WHERE editorial_status = $1", ["published"])]);
+  const publishedProjectCount = projectCountResult.rows[0]?.total ?? 0;
   const cms = Object.fromEntries(settingRows.rows.map((row) => [row.key, row.value]));
   const heroTitle = typeof cms.heroTitle === "string" ? cms.heroTitle : "A clearer view of Wajir West.";
   const heroLead = typeof cms.heroLead === "string" ? cms.heroLead : "A central public information portal for constituency development records, parliamentary activity and proposed programmes — with sources, dates and status clearly identified.";
@@ -79,7 +80,7 @@ export default async function HomePage() {
       <section className="section-pad bg-paper">
         <div className="container">
           <div className="row g-4 align-items-center">
-            <div className="col-lg-8"><div className="section-kicker">PORTFOLIO STATUS</div><h2 className="section-title mb-2">A public register that grows with the evidence.</h2><p className="section-subtitle mb-0">The register currently contains {projectRecords.length} published project records. Entries will appear when their source material has been reviewed.</p></div>
+            <div className="col-lg-8"><div className="section-kicker">PORTFOLIO STATUS</div><h2 className="section-title mb-2">A public register that grows with the evidence.</h2><p className="section-subtitle mb-0">The register currently contains {publishedProjectCount} published project records. Entries will appear when their source material has been reviewed.</p></div>
             <div className="col-lg-4 text-lg-end"><Link href="/projects" className="btn btn-dark rounded-pill px-4">Browse all projects <i className="bi bi-arrow-right ms-2" /></Link></div>
           </div>
           <div className="empty-state mt-4"><i className="bi bi-folder2-open" /><h3>No verified project records published yet</h3><p>Project data will be added after checking official reports, funding documents and implementing-agency records.</p></div>
