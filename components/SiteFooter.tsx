@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { pool } from "@/lib/db";
 
-export default function SiteFooter() {
+export default async function SiteFooter() {
+  const result = await pool.query("SELECT value FROM cms_settings WHERE key = $1", ["footerNote"]);
+  const footerNote = typeof result.rows[0]?.value === "string" ? result.rows[0].value : "{footerNote}";
   return (
     <footer className="site-footer">
       <div className="container py-5">
