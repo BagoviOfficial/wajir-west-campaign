@@ -19,3 +19,43 @@
 .admin-shell .form-label{font-size:12px;font-weight:700;color:#425368}
 .admin-shell .form-control,.admin-shell .form-select{border-color:#dce2e8;border-radius:10px;padding:10px 12px;font-size:13px}
 @media(max-width:900px){.cms-layout{grid-template-columns:1fr}.cms-sidebar{position:static;display:flex;flex-wrap:wrap;gap:4px}.cms-sidebar>div{width:100%}.cms-nav{width:auto;flex:1 1 140px}.cms-review-row{align-items:flex-start;flex-direction:column}.admin-shell{padding-top:80px}}
+
+
+/* Homepage refresh: editorial campaign-profile layout */
+.hero-refresh{background:radial-gradient(ellipse at 78% 28%,#345b76 0,transparent 36%),linear-gradient(120deg,#061525 0%,#0b2238 54%,#183b55 100%)}
+.hero-grid-overlay{position:absolute;inset:0;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-overline{color:#d6bd8c;text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:800;margin:30px 0 0}
+.hero-refresh .hero-title{max-width:760px;font-size:clamp(3rem,6.5vw,5.6rem);letter-spacing:-.055em}
+.profile-panel-portrait{padding:27px 30px 25px;max-width:410px}
+.portrait-frame{width:100%;height:320px;overflow:hidden;border-radius:18px;margin:22px 0;background:linear-gradient(135deg,#243e52,#c4a46d);border:1px solid #ffffff35}
+.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.profile-panel-portrait .profile-label{color:#d9c18f}
+.quick-facts-band{background:#fff;border-bottom:1px solid var(--line);padding:0}
+.quick-fact{padding:25px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.quick-fact span{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:#8995a2;font-weight:800}
+.quick-fact strong{font:800 17px Manrope,sans-serif;color:var(--navy)}
+.portfolio-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;display:flex;flex-direction:column;box-shadow:0 8px 25px #0b22380a;transition:transform .25s,box-shadow .25s}
+.portfolio-card:hover{transform:translateY(-5px);box-shadow:0 20px 45px #0b22381a}
+.portfolio-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.portfolio-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#f3eee4;color:#98743b;font-size:21px}
+.portfolio-category{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#8d7042;font-weight:800}
+.portfolio-card h3{font:800 18px/1.3 Manrope,sans-serif;color:var(--navy);margin-bottom:10px}
+.portfolio-card p{font-size:12px;line-height:1.75;color:var(--muted);min-height:64px}
+.portfolio-amount{font:800 21px Manrope,sans-serif;color:#98743b;margin-top:auto;padding:12px 0}
+.portfolio-meta{display:flex;flex-direction:column;gap:5px;border-top:1px solid #edf0f3;padding-top:13px}
+.portfolio-status{font-size:10px;color:#536a58;font-weight:800}
+.portfolio-meta small{font-size:10px;color:#8793a0}
+.portfolio-source{font-size:11px;color:#8b6b37;text-decoration:none;font-weight:800;margin-top:17px}
+.portfolio-source:hover{color:#5b421e}
+.leadership-section{background:#fff}
+.credential-list{border-top:1px solid var(--line)}
+.credential-item{display:grid;grid-template-columns:34px 48px minmax(0,1fr);gap:16px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.credential-index{font:800 11px Manrope,sans-serif;color:#b18b50;padding-top:7px}
+.credential-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:#f4efe5;color:#9a773f;font-size:19px}
+.credential-item h3{font:800 16px Manrope,sans-serif;color:var(--navy);margin:3px 0 7px}
+.credential-item p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.credential-sources{font-size:11px;color:#7b8793;margin-top:20px}
+.credential-sources span{font-weight:800;color:#34485b}
+.credential-sources a{color:#8c6b37;text-decoration:none;font-weight:700}
+@media(max-width:991px){.quick-fact{border-right:0;border-bottom:1px solid var(--line)}.portrait-frame{height:300px}}
+@media(max-width:575px){.hero-refresh .hero-title{font-size:3rem}.portrait-frame{height:280px}.quick-fact{padding:18px 10px}.quick-fact strong{font-size:15px}.credential-item{grid-template-columns:24px 42px minmax(0,1fr);gap:10px}}
