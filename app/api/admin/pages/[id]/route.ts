@@ -18,7 +18,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
   const sets = allowed.filter((key) => fields[key] !== undefined).map((key) => { values.push(fields[key]); return `${key} = $${values.length}`; });
   values.push(session.user.id); sets.push(`updated_by = $${values.length}`);
   values.push(id);
-  const result = await pool.query(`UPDATE cms_pages SET ${sets.join(", ")}, updated_at = now() WHERE id = $${values.length} RETURNING *`, values);
+  const result = await pool.query(`UPDATE cms_pages SET ${sets.join(", ")}, status='draft', published_at=NULL, updated_at = now() WHERE id = $${values.length} RETURNING *`, values);
   if (!result.rowCount) return Response.json({ error: "Page not found." }, { status: 404 });
   await writeAudit(session.user.id,"page_updated","page",id,{fields:Object.keys(fields)});
   return Response.json({ page: result.rows[0] });
