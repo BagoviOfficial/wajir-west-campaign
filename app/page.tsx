@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { officialProfile, projectRecords } from "@/lib/data";
+import { pool } from "@/lib/db";
 
 const pillars = [
   { icon: "bi-building", title: "Infrastructure", text: "Roads, public facilities, drainage and community infrastructure records." },
@@ -10,7 +11,13 @@ const pillars = [
   { icon: "bi-bank", title: "Parliament", text: "Official parliamentary questions, motions and oversight records." }
 ];
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const settingRows = await pool.query("SELECT key, value FROM cms_settings WHERE key = ANY($1::text[])", [["heroTitle", "heroLead"]]);
+  const cms = Object.fromEntries(settingRows.rows.map((row) => [row.key, row.value]));
+  const heroTitle = typeof cms.heroTitle === "string" ? cms.heroTitle : "A clearer view of Wajir West.";
+  const heroLead = typeof cms.heroLead === "string" ? cms.heroLead : "A central public information portal for constituency development records, parliamentary activity and proposed programmes — with sources, dates and status clearly identified.";
   return (
     <main id="main-content">
       <section className="hero-section">
@@ -19,8 +26,8 @@ export default function HomePage() {
           <div className="row align-items-center min-vh-hero g-5">
             <div className="col-lg-7">
               <div className="eyebrow"><span className="eyebrow-dot" /> PUBLIC RECORDS · DEVELOPMENT · ACCOUNTABILITY</div>
-              <h1 className="hero-title">A clearer view of <em>Wajir West.</em></h1>
-              <p className="hero-lead">A central public information portal for constituency development records, parliamentary activity and proposed programmes — with sources, dates and status clearly identified.</p>
+              <h1 className="hero-title">{heroTitle}</h1>
+              <p className="hero-lead">{heroLead}</p>
               <div className="d-flex flex-wrap gap-3 mt-4">
                 <Link href="/projects" className="btn btn-gold btn-lg rounded-pill px-4">Explore project register <i className="bi bi-arrow-up-right ms-2" /></Link>
                 <Link href="/parliament" className="btn btn-glass btn-lg rounded-pill px-4">Parliamentary record</Link>
