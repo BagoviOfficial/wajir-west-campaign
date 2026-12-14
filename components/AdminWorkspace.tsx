@@ -18,7 +18,8 @@ export default function AdminWorkspace({role,currentUserId}:{role:string;current
   const [submissions,setSubmissions]=useState<Submission[]>([]);
   const [media,setMedia]=useState<any[]>([]);
   const [documents,setDocuments]=useState<any[]>([]);
-  const [users,setUsers]=useState<User[]>([]);\n  const [audit,setAudit]=useState<Audit[]>([]);
+  const [users,setUsers]=useState<User[]>([]);
+  const [audit,setAudit]=useState<Audit[]>([]);
   const [settings,setSettings]=useState<Settings>(defaultSettings);
   const [project,setProject]=useState<any>(blankProject);
   const [page,setPage]=useState<any>(blankPage);
