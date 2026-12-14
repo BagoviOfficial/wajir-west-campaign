@@ -3,7 +3,7 @@ import { pool } from "@/lib/db";
 
 export default async function SiteFooter() {
   const result = await pool.query("SELECT value FROM cms_settings WHERE key = $1", ["footerNote"]);
-  const footerNote = typeof result.rows[0]?.value === "string" ? result.rows[0].value : "{footerNote}";
+  const footerNote = typeof result.rows[0]?.value === "string" ? result.rows[0].value : "A public-facing repository for documented records, development information and proposed programmes. Entries should be independently verifiable and properly attributed.";
   return (
     <footer className="site-footer">
       <div className="container py-5">
@@ -13,7 +13,7 @@ export default async function SiteFooter() {
               <span className="brand-mark"><i className="bi bi-compass-fill" /></span>
               <span className="brand-copy"><strong>WAJIR WEST</strong><small>PUBLIC INFORMATION PORTAL</small></span>
             </div>
-            <p className="footer-muted mb-0">A public-facing repository for documented records, development information and proposed programmes. Entries should be independently verifiable and properly attributed.</p>
+            <p className="footer-muted mb-0">{footerNote}</p>
           </div>
           <div className="col-6 col-lg-2"><h6>Explore</h6><Link href="/projects">Project register</Link><Link href="/parliament">Parliamentary record</Link><Link href="/manifesto">Proposed programmes</Link></div>
           <div className="col-6 col-lg-2"><h6>Resources</h6><Link href="/media">Media library</Link><Link href="/contact">Feedback</Link><Link href="/admin/login">Staff sign in</Link></div>
