@@ -2,8 +2,13 @@ import Link from "next/link";
 import { pool } from "@/lib/db";
 
 export default async function SiteFooter() {
-  const result = await pool.query("SELECT value FROM cms_settings WHERE key = $1", ["footerNote"]);
-  const footerNote = typeof result.rows[0]?.value === "string" ? result.rows[0].value : "A public-facing repository for documented records, development information and proposed programmes. Entries should be independently verifiable and properly attributed.";
+  let footerNote = "A public-facing repository for documented records, development information and proposed programmes. Entries should be independently verifiable and properly attributed.";
+  if (process.env.DATABASE_URL) {
+    try {
+      const result = await pool.query("SELECT value FROM cms_settings WHERE key = $1", ["footerNote"]);
+      if (typeof result.rows[0]?.value === "string") footerNote = result.rows[0].value;
+    } catch { /* Keep the public footer available if the database is temporarily unreachable. */ }
+  }
   return (
     <footer className="site-footer">
       <div className="container py-5">
