@@ -34,5 +34,5 @@ export const auth = betterAuth({
       secure: true
     }
   },
-  trustedOrigins: ["https://wajir-west-campaign.vercel.app"]
+  trustedOrigins: ["https://wajir-west-campaign.vercel.app", "https://*.vercel.app", "http://localhost:3000"]
 });
