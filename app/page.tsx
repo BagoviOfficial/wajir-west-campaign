@@ -14,9 +14,15 @@ const pillars = [
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [settingRows, projectCountResult] = await Promise.all([pool.query("SELECT key, value FROM cms_settings WHERE key = ANY($1::text[])", [["heroTitle", "heroLead"]]), pool.query("SELECT count(*)::int AS total FROM cms_projects WHERE editorial_status = $1", ["published"])]);
-  const publishedProjectCount = projectCountResult.rows[0]?.total ?? 0;
-  const cms = Object.fromEntries(settingRows.rows.map((row) => [row.key, row.value]));
+  let cms: Record<string, unknown> = {};
+  let publishedProjectCount = 0;
+  if (process.env.DATABASE_URL) {
+    try {
+      const [settingRows, projectCountResult] = await Promise.all([pool.query("SELECT key, value FROM cms_settings WHERE key = ANY($1::text[])", [["heroTitle", "heroLead"]]), pool.query("SELECT count(*)::int AS total FROM cms_projects WHERE editorial_status = $1", ["published"])]);
+      cms = Object.fromEntries(settingRows.rows.map((row) => [row.key, row.value]));
+      publishedProjectCount = projectCountResult.rows[0]?.total ?? 0;
+    } catch { /* Keep the public landing page available while the database is unavailable. */ }
+  }
   const heroTitle = typeof cms.heroTitle === "string" ? cms.heroTitle : "A clearer view of Wajir West.";
   const heroLead = typeof cms.heroLead === "string" ? cms.heroLead : "A central public information portal for constituency development records, parliamentary activity and proposed programmes — with sources, dates and status clearly identified.";
   return (
