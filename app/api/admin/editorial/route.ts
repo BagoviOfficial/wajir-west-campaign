@@ -9,7 +9,7 @@ export async function GET() {
   const session = await requireRole(["admin","editor","reviewer","publisher"]);
   if (!session) return Response.json({ error: "Forbidden" }, { status: 403 });
   const result = await pool.query(
-    `SELECT s.*, u.name AS submitter_name FROM cms_editorial_submissions s LEFT JOIN "user" u ON u.id=s.submitted_by WHERE s.status='pending' ORDER BY s.created_at ASC LIMIT 200`
+    `SELECT s.*, u.name AS submitter_name FROM cms_editorial_submissions s LEFT JOIN "user" u ON u.id=s.submitted_by WHERE s.status IN ('pending','approved') ORDER BY s.created_at ASC LIMIT 200`
   );
   return Response.json({ submissions: result.rows });
 }
@@ -33,6 +33,12 @@ export async function POST(request: NextRequest) {
   const current = await pool.query(`SELECT id, ${statusColumn} AS status FROM ${table} WHERE id=$1`,[entityId]);
   if (!current.rowCount) return Response.json({ error: "Content item not found." }, { status: 404 });
   if (action === "publish" && current.rows[0].status !== "approved") return Response.json({ error: "Only approved content can be published." }, { status: 409 });
+  if (action === "submit" && !["draft","rejected"].includes(current.rows[0].status)) return Response.json({ error: "Only draft or rejected content can be submitted." }, { status: 409 });
+  if (action === "publish" && entityType === "project") {
+    const evidence = await pool.query("SELECT evidence_url,funding_source,implementing_agency,verification_note FROM cms_projects WHERE id=$1",[entityId]);
+    const p = evidence.rows[0];
+    if (!p?.evidence_url || !p?.funding_source || !p?.implementing_agency || !p?.verification_note) return Response.json({ error: "Before publication, add an HTTPS evidence link, funding source, implementing agency and verification note." }, { status: 409 });
+  }
   if (action === "approve" && current.rows[0].status !== "in_review") return Response.json({ error: "Only submitted content can be approved." }, { status: 409 });
   const reviewer = ["approve","reject","request_changes","publish"].includes(action);
   await pool.query(`UPDATE ${table} SET ${statusColumn}=$1, updated_at=now(), ${action === "publish" ? "published_at=now()," : ""} updated_by=$2 WHERE id=$3`,[state,session.user.id,entityId]);
