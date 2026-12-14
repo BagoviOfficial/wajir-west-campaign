@@ -9,7 +9,7 @@ export async function GET() {
   const session = await requireRole(["admin","editor","reviewer","publisher"]);
   if (!session) return Response.json({ error: "Forbidden" }, { status: 403 });
   const result = await pool.query(
-    `SELECT s.*, u.name AS submitter_name FROM cms_editorial_submissions s LEFT JOIN "user" u ON u.id=s.submitted_by WHERE s.status IN ('pending','approved') ORDER BY s.created_at ASC LIMIT 200`
+    `SELECT DISTINCT ON (s.entity_type,s.entity_id) s.*, u.name AS submitter_name FROM cms_editorial_submissions s LEFT JOIN "user" u ON u.id=s.submitted_by WHERE s.status IN ('pending','approved') AND ((s.entity_type='page' AND EXISTS (SELECT 1 FROM cms_pages p WHERE p.id=s.entity_id AND p.status IN ('in_review','approved'))) OR (s.entity_type='project' AND EXISTS (SELECT 1 FROM cms_projects p WHERE p.id=s.entity_id AND p.editorial_status IN ('in_review','approved')))) ORDER BY s.entity_type,s.entity_id,s.created_at DESC LIMIT 200`
   );
   return Response.json({ submissions: result.rows });
 }
