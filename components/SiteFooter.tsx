@@ -13,7 +13,7 @@ export default function SiteFooter() {
             <p className="footer-muted mb-0">A public-facing repository for documented records, development information and proposed programmes. Entries should be independently verifiable and properly attributed.</p>
           </div>
           <div className="col-6 col-lg-2"><h6>Explore</h6><Link href="/projects">Project register</Link><Link href="/parliament">Parliamentary record</Link><Link href="/manifesto">Proposed programmes</Link></div>
-          <div className="col-6 col-lg-2"><h6>Resources</h6><Link href="/media">Media library</Link><Link href="/contact">Feedback</Link><Link href="/admin">Administration</Link></div>
+          <div className="col-6 col-lg-2"><h6>Resources</h6><Link href="/media">Media library</Link><Link href="/contact">Feedback</Link><Link href="/admin/login">Staff sign in</Link></div>
           <div className="col-lg-3"><h6>Editorial standard</h6><p className="footer-muted small">Funding, implementing agencies, status and evidence must be stated separately. Corrections should be logged and reviewed.</p></div>
         </div>
         <div className="footer-bottom mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between gap-2">
